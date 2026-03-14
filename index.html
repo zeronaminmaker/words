@@ -495,38 +495,40 @@
         /* 반응형 디자인 */
         @media (max-width: 768px) {
             body {
-                overflow: hidden;
+                /* overflow: hidden 제거 - 스크롤 가능하게 */
+                overflow-y: auto;
             }
             
             .container {
                 padding: 10px;
-                height: 100vh;
-                overflow: hidden;
+                /* height: 100vh 제거 - 내용에 맞게 늘어나도록 */
+                min-height: 100vh;
+                height: auto;
             }
 
             .header {
                 flex-direction: column;
-                gap: 15px;
+                gap: 10px;
                 text-align: center;
-                padding: 15px 20px;
-                margin-bottom: 15px;
+                padding: 12px 15px;
+                margin-bottom: 10px;
             }
 
             .header h1 {
-                font-size: 1.5rem;
+                font-size: 1.4rem;
             }
 
             .header-buttons {
-                flex-direction: column;
+                flex-direction: row;
                 width: 100%;
-                gap: 10px;
+                gap: 8px;
             }
 
             .btn {
-                width: 100%;
+                flex: 1;
                 justify-content: center;
-                padding: 10px 16px;
-                font-size: 0.9rem;
+                padding: 9px 12px;
+                font-size: 0.85rem;
             }
 
             .welcome-card {
@@ -556,22 +558,17 @@
                 font-size: 1rem;
             }
 
+            /* flash-card: min-height/height 고정 제거, 스크롤로 해결 */
             .flash-card {
-                padding: 20px;
-                margin: 0 5px;
+                padding: 18px 15px;
+                margin: 0 2px;
                 border-radius: 15px;
-                min-height: 70vh;
-                display: flex;
-                flex-direction: column;
-                justify-content: space-between;
+                display: block; /* flex 해제하여 자연스럽게 높이 확장 */
             }
 
             .word-display {
-                flex: 1;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                margin-bottom: 20px;
+                text-align: center;
+                margin-bottom: 15px;
             }
 
             .word-display h2 {
@@ -580,75 +577,24 @@
             }
 
             .meaning-display {
-                flex: 2;
-                display: flex;
-                flex-direction: column;
+                display: block;
             }
 
             .meaning-display h3 {
-                font-size: 1.2rem;
-                margin-bottom: 15px;
+                font-size: 1.15rem;
+                margin-bottom: 12px;
             }
 
             .options {
-                flex: 1;
                 display: grid;
                 grid-template-columns: 1fr;
                 gap: 10px;
                 margin-bottom: 15px;
-            }
-
-            .word-display {
-                flex: 1;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                margin-bottom: 20px;
-            }
-
-            .word-display h2 {
-                font-size: 2rem;
-                margin-bottom: 5px;
-            }
-
-            .meaning-display {
-                flex: 2;
-                display: flex;
-                flex-direction: column;
-            }
-
-            .meaning-display h3 {
-                font-size: 1.2rem;
-                margin-bottom: 15px;
-            }
-
-            .options {
-                flex: 1;
-                display: grid;
-                grid-template-columns: 1fr;
-                gap: 10px;
-                margin-bottom: 15px;
-            }
-
-            .word-display h2 {
-                font-size: 2rem;
-                margin-bottom: 5px;
-            }
-
-            .meaning-display h3 {
-                font-size: 1.2rem;
-                margin-bottom: 15px;
-            }
-
-            .options {
-                grid-template-columns: 1fr;
-                gap: 10px;
-                margin-bottom: 20px;
             }
 
             .option {
-                padding: 15px;
-                font-size: 1rem;
+                padding: 14px 12px;
+                font-size: 0.95rem;
                 border-radius: 10px;
             }
 
@@ -688,21 +634,34 @@
             }
 
             .main-content {
-                overflow-y: auto;
-                max-height: calc(100vh - 120px);
+                overflow: visible;
             }
 
             .screen {
-                min-height: calc(100vh - 120px);
-                display: flex;
-                flex-direction: column;
-                justify-content: center;
+                display: none;
+            }
+
+            .screen.active {
+                display: block;
+            }
+
+            .progress-bar {
+                margin-bottom: 12px;
+            }
+
+            .card-header {
+                margin-bottom: 15px;
+                padding-bottom: 12px;
+            }
+
+            .card-footer {
+                padding-top: 5px;
             }
         }
 
         @media (max-width: 480px) {
             .header {
-                padding: 10px 15px;
+                padding: 10px 12px;
             }
 
             .header h1 {
@@ -714,17 +673,39 @@
             }
 
             .word-display h2 {
-                font-size: 1.6rem;
+                font-size: 1.7rem;
             }
 
             .meaning-display h3 {
-                font-size: 1.1rem;
+                font-size: 1.05rem;
             }
 
             .option {
-                padding: 12px;
+                padding: 12px 10px;
+                font-size: 0.9rem;
+            }
+
+            .btn {
+                padding: 8px 10px;
+                font-size: 0.8rem;
             }
         }
+
+        /* ===== 효과음 연동 애니메이션 ===== */
+        @keyframes correctPulse {
+            0%   { transform: scale(1); }
+            30%  { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        @keyframes wrongShake {
+            0%, 100% { transform: translateX(0); }
+            20%  { transform: translateX(-7px); }
+            40%  { transform: translateX(7px); }
+            60%  { transform: translateX(-4px); }
+            80%  { transform: translateX(4px); }
+        }
+        .option.correct-animate { animation: correctPulse 0.45s ease; }
+        .option.wrong-animate   { animation: wrongShake  0.45s ease; }
     </style>
 </head>
 <body>
@@ -876,12 +857,65 @@
                 this.currentAnswer = null;
                 this.isAnswered = false;
                 this.allWords = [];
+                this.audioCtx = null;
                 
                 this.initializeApp();
             }
 
             generateSessionId() {
                 return 'session_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+            }
+
+            // ===== Web Audio API 효과음 =====
+            getAudioContext() {
+                if (!this.audioCtx) {
+                    this.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                return this.audioCtx;
+            }
+
+            playCorrectSound() {
+                try {
+                    const ctx = this.getAudioContext();
+                    const now = ctx.currentTime;
+
+                    // 밝고 경쾌한 두 음 (C5 → E5)
+                    [[523.25, 0], [659.25, 0.12]].forEach(([freq, delay]) => {
+                        const osc  = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now + delay);
+                        gain.gain.setValueAtTime(0, now + delay);
+                        gain.gain.linearRampToValueAtTime(0.35, now + delay + 0.02);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + delay + 0.35);
+                        osc.start(now + delay);
+                        osc.stop(now + delay + 0.35);
+                    });
+                } catch (e) { console.warn('정답 효과음 재생 실패:', e); }
+            }
+
+            playWrongSound() {
+                try {
+                    const ctx = this.getAudioContext();
+                    const now = ctx.currentTime;
+
+                    // 낮고 둔탁한 두 음 (A3 → G3)
+                    [[220, 0], [196, 0.15]].forEach(([freq, delay]) => {
+                        const osc  = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.type = 'sawtooth';
+                        osc.frequency.setValueAtTime(freq, now + delay);
+                        gain.gain.setValueAtTime(0, now + delay);
+                        gain.gain.linearRampToValueAtTime(0.25, now + delay + 0.02);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + delay + 0.3);
+                        osc.start(now + delay);
+                        osc.stop(now + delay + 0.3);
+                    });
+                } catch (e) { console.warn('오답 효과음 재생 실패:', e); }
             }
 
             async initializeApp() {
@@ -1044,21 +1078,28 @@
                 
                 // 정답 확인
                 const isCorrect = selectedMeaning === this.currentWord.meaning;
+
+                // 즉시 효과음 재생 (선택 직후)
+                if (isCorrect) {
+                    this.playCorrectSound();
+                } else {
+                    this.playWrongSound();
+                }
                 
                 setTimeout(() => {
                     if (isCorrect) {
                         element.classList.remove('selected');
-                        element.classList.add('correct');
+                        element.classList.add('correct', 'correct-animate');
                         this.score.correct++;
                     } else {
                         element.classList.remove('selected');
-                        element.classList.add('wrong');
+                        element.classList.add('wrong', 'wrong-animate');
                         this.score.wrong++;
                         
                         // 정답 표시
                         document.querySelectorAll('.option').forEach(opt => {
                             if (opt.textContent === this.currentWord.meaning) {
-                                opt.classList.add('correct');
+                                opt.classList.add('correct', 'correct-animate');
                             }
                         });
                     }
@@ -1067,11 +1108,11 @@
                     document.getElementById('correctCount').textContent = this.score.correct;
                     document.getElementById('wrongCount').textContent = this.score.wrong;
                     
-                    // 3초 후 다음 단어로 자동 진행
+                    // 2.5초 후 다음 단어로 자동 진행
                     setTimeout(() => {
                         this.nextWord();
-                    }, 3000);
-                }, 1000);
+                    }, 2500);
+                }, 300);
             }
 
             nextWord() {
